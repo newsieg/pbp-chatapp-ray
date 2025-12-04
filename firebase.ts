@@ -1,21 +1,28 @@
+// firebase.ts
+
 import { initializeApp } from "firebase/app";
-import {
+import { 
+  getAuth, 
+  createUserWithEmailAndPassword, 
+  signInWithEmailAndPassword, 
+  signOut,
+  onAuthStateChanged 
+} from "firebase/auth";
+
+import { 
   getFirestore,
+  doc,
+  setDoc,
+  getDoc,
   collection,
   addDoc,
-  serverTimestamp,
   query,
   orderBy,
   onSnapshot,
-  CollectionReference,
-  DocumentData,
+  serverTimestamp
 } from "firebase/firestore";
 
-import {
-  getAuth,
-  signInAnonymously,
-  onAuthStateChanged,
-} from "firebase/auth";
+import { getStorage } from "firebase/storage"; 
 
 const firebaseConfig = {
   apiKey: "AIzaSyA7LTwxoIpYCPVoNx-DlJ_GzzzR3U9I-kA",
@@ -27,20 +34,23 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
 
-export const messagesCollection =
-  collection(db, "messages") as CollectionReference<DocumentData>;
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const storage = getStorage(app); // ✔ setelah initialization
 
 export {
-  auth,
-  db,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  doc,
+  setDoc,
+  getDoc,
+  collection,
   addDoc,
-  serverTimestamp,
   query,
   orderBy,
   onSnapshot,
-  signInAnonymously,
-  onAuthStateChanged,
+  serverTimestamp
 };
